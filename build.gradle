@@ -1,4 +1,3 @@
-
 plugins {
     id 'java'
     id 'application'
@@ -27,6 +26,81 @@ application {
     mainClass = 'ru.edutrack.MainApp'
 }
 
+dependencies {
+    implementation 'org.xerial:sqlite-jdbc:3.54.1.0'
+    implementation 'org.apache.logging.log4j:log4j-api:2.26.1'
+    runtimeOnly 'org.apache.logging.log4j:log4j-core:2.26.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    // Тесты не записывают события в рабочий журнал приложения.
+    systemProperty 'edutrack.log.dir', layout.buildDirectory.dir('test-logs').get().asFile.absolutePath
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:unchecked']
+}
+
+// Документация всей реализации, включая закрытые вспомогательные методы.
+tasks.named('javadoc', Javadoc) {
+    options.memberLevel = org.gradle.external.javadoc.JavadocMemberLevel.PRIVATE
+    options.encoding = 'UTF-8'
+    options.docEncoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.windowTitle = 'EduTrack — документация JavaDoc'
+    options.docTitle = 'EduTrack — документация приложения'
+    // Проверяем синтаксис, ссылки и HTML. Поля и неявно созданные члены
+    // не требуют отдельных комментариев; полнота явных методов проверена отдельно.
+    options.addBooleanOption('Xdoclint:all,-missing', true)
+}
+
+
+// Исполняемый JAR и внешние библиотеки: сохраняем ресурсы каждой зависимости.
+def runtimeJars = configurations.runtimeClasspath
+def runtimeJarNames = runtimeJars.elements.map { locations ->
+    locations.collect { "lib/${it.asFile.name}" }.sort().join(' ')
+}
+
+def executableJar = tasks.register('executableJar', Jar) {
+    group = 'build'
+    description = 'Создаёт исполняемый JAR EduTrack с манифестом для консольного запуска.'
+    archiveFileName = 'EduTrack.jar'
+    destinationDirectory = layout.buildDirectory.dir('launcher')
+    from(sourceSets.main.output)
+    inputs.property('runtimeJarNames', runtimeJarNames)
+    manifest {
+        attributes('Main-Class': 'ru.edutrack.Launcher', 'Class-Path': runtimeJarNames)
+    }
+}
+
+// Class-Path в манифесте указывает на lib относительно самого JAR.
+def packageEduTrack = tasks.register('packageEduTrack', Sync) {
+    group = 'distribution'
+    description = 'Собирает JAR и необходимые библиотеки в одну папку.'
+    dependsOn(executableJar)
+    into(layout.buildDirectory.dir('edutrack'))
+    from(executableJar.flatMap { it.archiveFile })
+    from(runtimeJars) {
+        into 'lib'
+    }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+def releaseZip = tasks.register('releaseZip', Zip) {
+    group = 'distribution'
+    description = 'Упаковывает готовое приложение без базы данных и логов.'
+    dependsOn(packageEduTrack)
+    archiveFileName = 'EduTrack-release.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(packageEduTrack) {
+        into 'EduTrack'
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn(releaseZip)
 }

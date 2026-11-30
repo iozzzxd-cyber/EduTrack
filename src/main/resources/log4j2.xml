@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Properties>
+        <Property name="logDir">${sys:edutrack.log.dir:-logs}</Property>
+        <Property name="pattern">%d{yyyy-MM-dd HH:mm:ss} %-5level [%c{1}] %msg%n</Property>
+    </Properties>
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${pattern}" charset="UTF-8" alwaysWriteExceptions="false"/>
+        </Console>
+        <RollingFile name="File" fileName="${logDir}/edutrack.log"
+                     filePattern="${logDir}/edutrack-%i.log.gz">
+            <PatternLayout pattern="${pattern}" charset="UTF-8" alwaysWriteExceptions="false"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="1 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="3"/>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <Logger name="ru.edutrack" level="info" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Logger>
+        <Root level="off"/>
+    </Loggers>
+</Configuration>

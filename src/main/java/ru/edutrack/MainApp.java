@@ -1,48 +1,85 @@
-
 package ru.edutrack;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import javafx.application.Application;
-import javafx.geometry.Insets;
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
+import ru.edutrack.controller.MainController;
+import ru.edutrack.db.AttendanceRepository;
+import ru.edutrack.db.CatalogRepository;
+import ru.edutrack.db.Database;
+import ru.edutrack.db.PracticalRepository;
+import ru.edutrack.db.StudentRepository;
+import ru.edutrack.db.StatisticsRepository;
 
-public class MainApp extends Application {
+import java.nio.file.Path;
+import java.util.Objects;
 
+/** Точка входа: инициализация SQLite и запуск главного окна EduTrack. */
+public final class MainApp extends Application {
+    private static final Logger LOGGER = LogManager.getLogger(MainApp.class);
+
+    /**
+     * Создаёт базу данных и отображает главный экран приложения.
+     * @param stage главное окно JavaFX
+     */
     @Override
     public void start(Stage stage) {
-        Label title = new Label("EduTrack");
-        title.setStyle(
-                "-fx-font-size: 26px;" +
-                        "-fx-text-fill: #17648C;" +
-                        "-fx-font-weight: bold;"
-        );
+        LOGGER.info("Запуск EduTrack");
+        try {
+            Database database = new Database(Path.of("data", "edutrack.db"));
+            database.initialize();
 
-        Label message = new Label("Среда разработки готова!");
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(
+                    getClass().getResource("/ru/edutrack/views/main.fxml")));
+            Parent root = loader.load();
+            MainController controller = loader.getController();
+            controller.setRepository(new CatalogRepository(database), new StudentRepository(database),
+                    new PracticalRepository(database), new AttendanceRepository(database),
+                    new StatisticsRepository(database));
 
-        Button button = new Button("Начать работу");
-        button.setStyle(
-                "-fx-background-color: #F47721;" +
-                        "-fx-text-fill: white;"
-        );
-
-        button.setOnAction(event ->
-                message.setText("JavaFX успешно работает!")
-        );
-
-        VBox root = new VBox(20, title, message, button);
-        root.setPadding(new Insets(30));
-        root.setStyle("-fx-background-color: #EAF6FB;");
-
-        Scene scene = new Scene(root, 500, 300);
-
-        stage.setTitle("EduTrack");
-        stage.setScene(scene);
-        stage.show();
+            Scene scene = new Scene(root, 1100, 700);
+            scene.getStylesheets().add(Objects.requireNonNull(
+                    getClass().getResource("/ru/edutrack/styles/app.css")).toExternalForm());
+            stage.setTitle("EduTrack — Учёт успеваемости");
+            stage.setMinWidth(900);
+            stage.setMinHeight(600);
+            stage.setScene(scene);
+            stage.setOnCloseRequest(event -> {
+                if (!controller.confirmClosing()) event.consume();
+            });
+            stage.show();
+            LOGGER.info("Главное окно EduTrack открыто");
+        } catch (Exception exception) {
+            LOGGER.error("Не удалось запустить EduTrack: {}", exception.getClass().getSimpleName());
+            Alert alert = new Alert(Alert.AlertType.ERROR,
+                    "Не удалось запустить программу. Подробности:\n" + exception.getMessage(),
+                    ButtonType.OK);
+            alert.setHeaderText("Ошибка запуска EduTrack");
+            alert.showAndWait();
+            Platform.exit();
+        }
     }
 
+    /**
+     * Регистрирует штатное завершение приложения.
+     */
+    @Override
+    public void stop() {
+        LOGGER.info("EduTrack завершил работу");
+    }
+
+    /**
+     * Запускает JavaFX.
+     * @param args аргументы командной строки
+     */
     public static void main(String[] args) {
         launch(args);
     }

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.edutrack.controller.MainController"
+            styleClass="app-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="top-bar">
+            <Label text="E" styleClass="brand-icon" />
+            <VBox spacing="2" alignment="CENTER_LEFT">
+                <Label text="EduTrack" styleClass="brand-title" />
+                <Label text="Электронный журнал успеваемости" styleClass="brand-caption" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="СПбГУТ" styleClass="university-label" />
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="220" spacing="8" styleClass="sidebar">
+            <Label text="НАВИГАЦИЯ" styleClass="sidebar-caption" />
+            <Button fx:id="homeButton" text="Главная" onAction="#showHome"
+                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="attendanceButton" text="Посещаемость" onAction="#showAttendance"
+                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="practicalButton" text="Практические работы" onAction="#showPractical"
+                    maxWidth="Infinity" styleClass="nav-button" />
+            <Button fx:id="statisticsButton" text="Статистика" onAction="#showStatistics"
+                    maxWidth="Infinity" styleClass="nav-button" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Label text="Локальное приложение · JavaFX" wrapText="true"
+                   styleClass="sidebar-footer" />
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane styleClass="content-root">
+            <BorderPane fx:id="homePage" styleClass="page-shell">
+                <top>
+                    <VBox spacing="12">
+                        <Label text="Главная" styleClass="page-title" />
+                        <Label text="Выберите учебную группу и дисциплину для работы"
+                               styleClass="page-subtitle" />
+                    </VBox>
+                </top>
+                <center>
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                                vbarPolicy="AS_NEEDED" styleClass="home-scroll">
+                        <content>
+                            <VBox spacing="20" styleClass="home-content">
+                        <VBox spacing="17" styleClass="white-card">
+                            <Label text="Рабочая область" styleClass="card-heading" />
+                            <Label text="Учебная группа" styleClass="field-label" />
+                            <ComboBox fx:id="groupBox" onAction="#onGroupChanged"
+                                      maxWidth="Infinity" styleClass="study-combo" />
+                            <Label text="Дисциплина" styleClass="field-label" />
+                            <ComboBox fx:id="disciplineBox" onAction="#onDisciplineChanged"
+                                      maxWidth="Infinity" styleClass="study-combo" />
+                        </VBox>
+                        <VBox spacing="9" styleClass="selection-card">
+                            <Label text="ТЕКУЩИЙ ВЫБОР" styleClass="selection-caption" />
+                            <Label fx:id="selectedContext" text="—" wrapText="true"
+                                   styleClass="selection-value" />
+                            <Label text="Этот выбор будет использоваться в журналах и статистике."
+                                   wrapText="true" styleClass="selection-help" />
+                        </VBox>
+                        <Label text="Группы, дисциплины и их связи уже сохраняются в SQLite. Управление — через шестерёнку."
+                               wrapText="true" styleClass="hint-text" />
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </center>
+                <bottom>
+                    <HBox alignment="CENTER_RIGHT" styleClass="settings-row">
+                        <Button text="⚙" onAction="#openSettings" styleClass="settings-button">
+                            <tooltip>
+                                <Tooltip text="Управление группами, дисциплинами и студентами" />
+                            </tooltip>
+                        </Button>
+                    </HBox>
+                </bottom>
+            </BorderPane>
+
+            <VBox fx:id="sectionPage" visible="false" managed="false"
+                  spacing="16" styleClass="page-shell">
+                <Label fx:id="sectionTitle" text="Раздел" styleClass="page-title" />
+                <Label fx:id="currentContext" text="—" styleClass="page-subtitle" />
+                <StackPane fx:id="sectionBody" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="sectionPlaceholder" spacing="15" styleClass="white-card">
+                        <Label text="Раздел создан" styleClass="card-heading" />
+                        <Label fx:id="sectionDescription" wrapText="true"
+                               styleClass="placeholder-description" />
+                        <Label text="Этот раздел будет подключён на одном из следующих этапов."
+                               wrapText="true" styleClass="hint-text" />
+                    </VBox>
+                </StackPane>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

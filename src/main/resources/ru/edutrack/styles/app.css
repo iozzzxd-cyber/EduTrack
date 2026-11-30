@@ -1,0 +1,497 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+}
+
+.app-root, .content-root {
+    -fx-background-color: #EAF6FB;
+}
+
+.top-bar {
+    -fx-background-color: #F47721;
+    -fx-padding: 14 25;
+    -fx-pref-height: 76px;
+}
+
+.brand-icon {
+    -fx-background-color: rgba(255,255,255,0.24);
+    -fx-background-radius: 12px;
+    -fx-min-width: 45px;
+    -fx-min-height: 45px;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.brand-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.brand-caption, .university-label {
+    -fx-text-fill: white;
+}
+
+.brand-caption { -fx-font-size: 12px; }
+.university-label { -fx-font-size: 15px; -fx-font-weight: bold; }
+
+.sidebar {
+    -fx-background-color: #17648C;
+    -fx-padding: 27 13 20 13;
+}
+
+.sidebar-caption {
+    -fx-text-fill: #B9DDEB;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 10 12 10;
+}
+
+.sidebar-footer {
+    -fx-text-fill: #D8EAF2;
+    -fx-font-size: 11px;
+    -fx-padding: 8 10;
+}
+
+.nav-button {
+    -fx-alignment: center-left;
+    -fx-background-color: transparent;
+    -fx-background-radius: 9px;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 13 13;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover { -fx-background-color: #287DA7; }
+.nav-button-active, .nav-button-active:hover {
+    -fx-background-color: #F47721;
+    -fx-text-fill: white;
+}
+
+.content-root { -fx-padding: 25 32 21 32; }
+.page-shell { -fx-background-color: transparent; }
+.page-title { -fx-text-fill: #17648C; -fx-font-size: 34px; -fx-font-weight: bold; }
+.page-subtitle { -fx-text-fill: #607C8C; -fx-font-size: 13px; }
+/* Содержимое растягивается вместе с окном, а при малой высоте прокручивается. */
+.home-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+.home-scroll > .viewport { -fx-background-color: transparent; }
+.home-content {
+    -fx-padding: 28 24 20 0;
+    -fx-max-width: 99999px;
+    -fx-alignment: top-left;
+}
+
+.white-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-border-color: #CFDFE9;
+    -fx-border-radius: 15px;
+    -fx-padding: 30 32;
+}
+
+.card-heading { -fx-text-fill: #17648C; -fx-font-size: 19px; -fx-font-weight: bold; }
+.field-label { -fx-text-fill: #293F4B; -fx-font-weight: bold; -fx-font-size: 13px; }
+
+.study-combo {
+    -fx-background-color: #F5FAFD;
+    -fx-background-radius: 9px;
+    -fx-border-color: #C6DDE9;
+    -fx-border-radius: 9px;
+    -fx-pref-height: 52px;
+    -fx-font-size: 16px;
+    -fx-padding: 6px 10px;
+}
+.study-combo:focused { -fx-border-color: #149AD6; }
+
+.selection-card {
+    -fx-background-color: #D9EFF8;
+    -fx-background-radius: 12px;
+    -fx-padding: 24 26;
+}
+.selection-caption { -fx-text-fill: #447B99; -fx-font-size: 11px; -fx-font-weight: bold; }
+.selection-value { -fx-text-fill: #17648C; -fx-font-size: 20px; -fx-font-weight: bold; }
+.selection-help, .hint-text, .placeholder-description {
+    -fx-text-fill: #607C8C;
+    -fx-font-size: 13px;
+}
+.placeholder-description { -fx-font-size: 15px; }
+
+.settings-row { -fx-padding: 8 0 0 0; -fx-min-height: 68px; }
+.settings-button {
+    -fx-background-color: #F47721;
+    -fx-background-radius: 13px;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI Symbol";
+    -fx-font-size: 29px;
+    -fx-min-width: 54px;
+    -fx-min-height: 54px;
+    -fx-cursor: hand;
+}
+.settings-button:hover { -fx-background-color: #DF6716; }
+
+/* Элементы окна управления группами и дисциплинами. */
+.catalog-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #CFDFE9;
+    -fx-border-radius: 12px;
+    -fx-padding: 16px;
+}
+.catalog-primary-button {
+    -fx-background-color: #F47721;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.catalog-primary-button:hover {
+    -fx-background-color: #DF6716;
+}
+
+/* Помощь по наведению мыши в диалоге управления данными. */
+.catalog-help-icon {
+    -fx-text-fill: #149AD6;
+    -fx-font-family: "Segoe UI Symbol";
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.catalog-help-icon:hover { -fx-text-fill: #F47721; }
+.catalog-help-tooltip {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #17648C;
+    -fx-text-fill: white;
+    -fx-padding: 12px;
+}
+.catalog-secondary-button {
+    -fx-background-color: #EDF3F6;
+    -fx-text-fill: #17648C;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.catalog-secondary-button:hover { -fx-background-color: #DCECF4; }
+
+/* Удаление записи — нейтральный контур и красный текст, отдельно от основных действий. */
+.catalog-danger-button {
+    -fx-background-color: #FFF6F5;
+    -fx-border-color: #D98A83;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #A83730;
+    -fx-cursor: hand;
+}
+.catalog-danger-button:hover { -fx-background-color: #FBE5E2; }
+
+
+/* Раздел «Статистика»: группа, поиск по ФИО и архивные записи. */
+.statistics-root {
+    -fx-max-width: 10000px;
+}
+.statistics-caption {
+    -fx-text-fill: #607C8C;
+    -fx-font-size: 13px;
+}
+.statistics-counter {
+    -fx-background-color: #EAF6FB;
+    -fx-background-radius: 10px;
+    -fx-padding: 17px;
+}
+.statistics-counter-label {
+    -fx-text-fill: #607C8C;
+    -fx-font-size: 12px;
+}
+.statistics-counter-value {
+    -fx-text-fill: #17648C;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+.statistics-search {
+    -fx-pref-height: 36px;
+    -fx-background-color: #F5FAFD;
+    -fx-border-color: #C6DDE9;
+    -fx-background-radius: 7px;
+    -fx-border-radius: 7px;
+    -fx-padding: 7px 10px;
+}
+.statistics-search:focused { -fx-border-color: #149AD6; }
+.statistics-root .tab-pane .tab:selected {
+    -fx-background-color: #FFF0E3;
+}
+.statistics-root .tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #B95108;
+    -fx-font-weight: bold;
+}
+.statistics-root .table-row-cell:hover {
+    -fx-background-color: #EAF6FB;
+    -fx-cursor: hand;
+}
+
+/* Этап 9. Только внешние вкладки «Группа / Студенты» — без серой плашки.
+   Вложенный TabPane «Активные / Архив» сохраняет исходное оформление. */
+.statistics-main-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-effect: null;
+}
+.statistics-main-tabs > .tab-header-area {
+    -fx-padding: 0 0 0 18px;
+}
+.statistics-main-tabs > .tab-header-area .headers-region > .tab {
+    -fx-background-color: #EAF4F9;
+    -fx-background-radius: 9 9 0 0;
+    -fx-border-color: #CFDFE9;
+    -fx-border-radius: 9 9 0 0;
+    -fx-border-width: 1 1 1 1;
+    -fx-padding: 10 21;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.statistics-main-tabs > .tab-header-area .headers-region > .tab .tab-label {
+    -fx-text-fill: #56798A;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+}
+.statistics-main-tabs > .tab-header-area .headers-region > .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #CFDFE9 #CFDFE9 white #CFDFE9;
+    -fx-border-width: 1 1 2 1;
+    -fx-background-insets: 0;
+}
+.statistics-root .statistics-main-tabs > .tab-header-area .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #17648C;
+    -fx-font-weight: bold;
+}
+.statistics-main-tabs > .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.statistics-main-tabs:focused > .tab-header-area .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+
+/* Этап 12. Вкладки управления студентами: сплошная линия, без зазоров и синей обводки. */
+.management-tabs > .tab-header-area {
+    -fx-padding: 0;
+}
+.management-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: white;
+    -fx-border-color: #CFDFE9;
+    -fx-border-width: 0 0 1 0;
+}
+.management-tabs > .tab-header-area .headers-region {
+    -fx-spacing: 0;
+}
+.management-tabs > .tab-header-area .headers-region > .tab {
+    -fx-background-color: #EAF4F9;
+    -fx-background-insets: 0;
+    -fx-border-color: #CFDFE9;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 10 18;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.management-tabs > .tab-header-area .headers-region > .tab:first-child {
+    -fx-border-width: 1 1 0 1;
+}
+.management-tabs > .tab-header-area .headers-region > .tab .tab-label {
+    -fx-text-fill: #2F4E5E;
+    -fx-font-size: 14px;
+}
+.management-tabs > .tab-header-area .headers-region > .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #CFDFE9 #CFDFE9 white #CFDFE9;
+    -fx-border-width: 1 1 1 1;
+}
+.management-tabs > .tab-header-area .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #B95108;
+    -fx-font-weight: bold;
+}
+.management-tabs:focused > .tab-header-area .focus-indicator {
+    -fx-border-color: transparent;
+}
+.management-tabs > .tab-content-area {
+    -fx-background-color: white;
+    -fx-border-color: #CFDFE9;
+    -fx-border-width: 0 1 1 1;
+}
+
+/* Этап 16: компактные цветные отметки вместо длинных ComboBox. */
+.attendance-mark-button, .attendance-mark-chip {
+    -fx-alignment: center;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 0;
+    -fx-border-radius: 10px;
+    -fx-border-width: 0;
+    -fx-min-width: 44px;
+    -fx-pref-width: 44px;
+    -fx-max-width: 44px;
+    -fx-min-height: 38px;
+    -fx-pref-height: 38px;
+    -fx-max-height: 38px;
+}
+.attendance-mark-button {
+    -fx-cursor: hand;
+}
+.attendance-mark-button:hover {
+    -fx-opacity: 0.82;
+}
+.attendance-mark-button:focused {
+    -fx-border-color: transparent;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.attendance-mark-chip {
+    -fx-padding: 0;
+}
+.attendance-mark-description {
+    -fx-text-fill: #252525;
+    -fx-font-size: 13px;
+}
+.attendance-mark-unmarked {
+    -fx-background-color: #ECEFF2;
+    -fx-text-fill: #5A6876;
+}
+.attendance-mark-present {
+    -fx-background-color: #DFF5E9;
+    -fx-text-fill: #137B50;
+}
+.attendance-mark-absent {
+    -fx-background-color: #FCE7E8;
+    -fx-text-fill: #B93333;
+}
+.attendance-mark-excused {
+    -fx-background-color: #FFF0D4;
+    -fx-text-fill: #A56C1A;
+}
+.attendance-mark-sick {
+    -fx-background-color: #DDEDFC;
+    -fx-text-fill: #1F65A4;
+}
+
+
+/* Сноски ⓘ: тот же шрифт, что в настройках, без растянутых букв. */
+.tooltip {
+    -fx-background-color: #17648C;
+    -fx-background-radius: 8px;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px;
+    -fx-wrap-text: true;
+}
+
+/* Только журнал посещаемости: текст ФИО остаётся тёмным при выборе или наведении. */
+.attendance-table .table-row-cell:filled:selected .table-cell,
+.attendance-table .table-row-cell:filled:hover .table-cell {
+    -fx-text-fill: #202020;
+}
+.attendance-table .table-row-cell:filled:selected .text,
+.attendance-table .table-row-cell:filled:hover .text {
+    -fx-fill: #202020;
+}
+
+/* Действия конкретной практической работы, без дополнительных кнопок под списком. */
+.practical-work-menu-button {
+    -fx-background-color: #EDF3F6;
+    -fx-text-fill: #17648C;
+    -fx-padding: 2px 7px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.practical-work-menu-button:hover { -fx-background-color: #DCECF4; }
+.practical-work-menu-button > .arrow-button { -fx-padding: 0; }
+.practical-work-menu-button > .arrow-button > .arrow { -fx-background-color: transparent; }
+
+/* Общий стиль прокрутки для ВСЕХ экранов (ScrollPane, таблицы и списки).
+   Фон дорожки такой же, как у основного окна: никаких серых полос. */
+.scroll-bar:vertical {
+    -fx-background-color: #EAF6FB;
+    -fx-pref-width: 10px;
+    -fx-padding: 0;
+}
+.scroll-bar:horizontal {
+    -fx-background-color: #EAF6FB;
+    -fx-pref-height: 10px;
+    -fx-padding: 0;
+}
+.scroll-bar .track, .scroll-bar .track-background {
+    -fx-background-color: #EAF6FB;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #B5DBEA;
+    -fx-background-radius: 7px;
+    -fx-background-insets: 1px;
+}
+.scroll-bar .thumb:hover,
+.scroll-bar .thumb:pressed { -fx-background-color: #83BDD5; }
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: #EAF6FB;
+    -fx-padding: 1px;
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: #9FCBDE;
+    -fx-padding: 2px;
+}
+/* У таблиц та же голубая гамма, но почти белая дорожка на фоне ячеек. */
+.table-view .scroll-bar .track,
+.table-view .scroll-bar .track-background,
+.table-view .scroll-bar:vertical,
+.table-view .scroll-bar:horizontal,
+.table-view .scroll-bar .increment-button,
+.table-view .scroll-bar .decrement-button {
+    -fx-background-color: #F5FAFD;
+}
+/* Если строка дат короче ширины страницы, справа остаётся обычный
+   белый фон, а не фальшивый серый заголовок. */
+.attendance-overview-table .column-header-background .filler {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+}
+
+/* Три вкладки внутри посещаемости оформлены отдельно от журнала статистики. */
+.attendance-main-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+.attendance-main-tabs > .tab-header-area .headers-region > .tab {
+    -fx-background-color: #EAF4F9;
+    -fx-background-radius: 8 8 0 0;
+    -fx-border-color: #CFDFE9;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 8 8 0 0;
+    -fx-padding: 9 15;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.attendance-main-tabs > .tab-header-area .headers-region > .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #CFDFE9 #CFDFE9 white #CFDFE9;
+}
+.attendance-main-tabs > .tab-header-area .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #17648C;
+    -fx-font-weight: bold;
+}
+.attendance-main-tabs > .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.attendance-main-tabs:focused > .tab-header-area .focus-indicator {
+    -fx-border-color: transparent;
+}
