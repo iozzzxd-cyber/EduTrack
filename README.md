@@ -22,9 +22,9 @@ EduTrack — настольный журнал для преподавателя
 
 ## Интерфейс приложения
 
-На снимке показана статистика группы на демонстрационной базе EduTrack.
+На снимке показан главный экран EduTrack с выбранными группой и дисциплиной.
 
-![Статистика группы по выбранной дисциплине](group-statistics.png)
+![Главный экран EduTrack](edutrack-home.jpg)
 
 ## Установка и запуск
 
@@ -79,7 +79,7 @@ EduTrack/
 ├── settings.gradle
 ├── gradle/wrapper/              # параметры Gradle Wrapper
 ├── gradlew / gradlew.bat
-├── group-statistics.png        # снимок интерфейса для README
+├── edutrack-home.jpg        # снимок интерфейса для README
 └── src/
     ├── main/
     │   ├── java/ru/edutrack/
