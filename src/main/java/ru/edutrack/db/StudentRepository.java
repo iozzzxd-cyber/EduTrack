@@ -165,8 +165,7 @@ public final class StudentRepository {
         }
         int deleted = 0;
         if (mode == ImportMode.FULL_REPLACE) {
-            // Внешние ключи запрещают удаление при неподдерживаемых зависимостях.
-            // В таком случае вся транзакция откатится.
+            deleteHistory(connection, groupId, null);
             try (PreparedStatement remove = connection.prepareStatement(
                     "DELETE FROM students WHERE group_id = ?")) {
                 remove.setLong(1, groupId);
@@ -227,12 +226,11 @@ public final class StudentRepository {
     /**
      * Окончательно удаляет отдельного студента только из указанной группы.
      * Перед удалением обязательно создаёт резервную копию всей базы.
-     * Связанные данные, защищённые внешними ключами, никогда не удаляются каскадно:
-     * SQLite отклонит удаление, и запись останется в базе.
+     * Удаляет также отметки посещаемости и результаты защит этого студента.
      * @param groupId ID группы
      * @param studentId ID удаляемого студента
      * @return путь к резервной копии
-     * @throws SQLException при несуществующем студенте, блокирующих связях или ошибке БД
+     * @throws SQLException при отсутствии студента или ошибке БД
      */
     public DeleteResult deleteStudent(long groupId, long studentId) throws SQLException {
         if (groupId <= 0 || studentId <= 0) throw new IllegalArgumentException("Некорректный ID.");
@@ -250,6 +248,7 @@ public final class StudentRepository {
             connection.setAutoCommit(false);
             try (PreparedStatement remove = connection.prepareStatement(
                     "DELETE FROM students WHERE id = ? AND group_id = ?")) {
+                deleteHistory(connection, groupId, studentId);
                 remove.setLong(1, studentId);
                 remove.setLong(2, groupId);
                 if (remove.executeUpdate() != 1) {
@@ -396,7 +395,28 @@ public final class StudentRepository {
     }
 
     /**
-     * Удаляет исключённые записи внутри транзакции.
+     * Удаляет отметки и защиты выбранного студента или всех студентов группы.
+     * @param connection соединение с открытой транзакцией
+     * @param groupId идентификатор группы
+     * @param studentId идентификатор студента, null для всей группы
+     * @throws SQLException при ошибке SQLite
+     */
+    static void deleteHistory(Connection connection, long groupId, Long studentId) throws SQLException {
+        String selection = "SELECT id FROM students WHERE group_id = ?";
+        if (studentId != null) selection += " AND id = ?";
+        // Названия таблиц и условие заданы в коде; идентификаторы передаются параметрами.
+        for (String table : List.of("attendance_marks", "practical_work_defenses")) {
+            try (PreparedStatement statement = connection.prepareStatement(
+                    "DELETE FROM " + table + " WHERE student_id IN (" + selection + ")")) {
+                statement.setLong(1, groupId);
+                if (studentId != null) statement.setLong(2, studentId);
+                statement.executeUpdate();
+            }
+        }
+    }
+
+    /**
+     * Удаляет исключённых студентов и их учебные результаты внутри транзакции.
      * @param connection открытое соединение SQLite
      * @param groupId идентификатор учебной группы
      * @param deletedIds идентификаторы удаляемых записей
@@ -407,6 +427,7 @@ public final class StudentRepository {
         try (PreparedStatement remove = connection.prepareStatement(
                 "DELETE FROM students WHERE id = ? AND group_id = ?")) {
             for (Long id : deletedIds) {
+                deleteHistory(connection, groupId, id);
                 remove.setLong(1, id);
                 remove.setLong(2, groupId);
                 if (remove.executeUpdate() != 1) throw new SQLException("Не удалось удалить студента " + id);

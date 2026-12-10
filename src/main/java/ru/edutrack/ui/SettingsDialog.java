@@ -438,7 +438,7 @@ public final class SettingsDialog {
     }
 
     /**
-     * Удаляет группу только после подтверждения и проверки зависимых записей.
+     * Удаляет группу с её учебными данными после подтверждения.
      */
     private void deleteSelectedGroup() {
         StudyGroup selected = groupChoice.getValue();
@@ -447,8 +447,9 @@ public final class SettingsDialog {
             return;
         }
         if (!confirmDeletion("Удалить группу «" + selected.name() + "»?",
-                "Её назначения дисциплин также будут удалены. " +
-                "Если в группе есть студенты или связанные результаты, операция будет заблокирована.")) return;
+                "Будут удалены все студенты группы, её занятия, практические работы, " +
+                "отметки посещаемости и даты защит. Другие группы и общий справочник дисциплин " +
+                "сохранятся. Перед удалением будет создана резервная копия базы данных.")) return;
         perform(() -> {
             repository.deleteGroup(selected.id());
             reloadOptions(null, selectedDisciplineId(), null);

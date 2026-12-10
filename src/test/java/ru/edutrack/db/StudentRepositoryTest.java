@@ -198,7 +198,7 @@ class StudentRepositoryTest {
         assertEquals(2, new StudentRepository(backup).findStudents(1, true).size());
     }
 
-    /** Защита внешними ключами блокирует удаление студента с учебной историей. */
+    /** Неизвестная зависимая таблица блокирует удаление, сохраняя данные. */
     @Test void cannotDeleteReferencedStudent() throws Exception {
         repository.importStudents(1, csv("Иванов Иван"), StudentRepository.ImportMode.ADD);
         long id = repository.findStudents(1, false).getFirst().id();

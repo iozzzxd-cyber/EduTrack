@@ -394,8 +394,8 @@ public final class StudentManagementPane extends VBox {
         ButtonType confirm = new ButtonType("Пометить на удаление", ButtonBar.ButtonData.OK_DONE);
         Alert alert = new Alert(Alert.AlertType.WARNING,
                 "Студент «" + row.fullName() + "» будет удалён после нажатия «Сохранить изменения». " +
-                "До сохранения можно нажать «Отмена». При окончательном удалении проверяются " +
-                "связанные учебные результаты и создаётся резервная копия SQLite.", confirm, ButtonType.CANCEL);
+                "До сохранения можно нажать «Отмена». Вместе со студентом будут удалены " +
+                "его отметки посещаемости и результаты защит. Перед удалением создаётся резервная копия SQLite.", confirm, ButtonType.CANCEL);
         alert.setTitle("Подтверждение удаления студента");
         alert.setHeaderText("Удалить запись окончательно?");
         setAlertOwner(alert);

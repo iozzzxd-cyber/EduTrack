@@ -154,38 +154,52 @@ public final class CatalogRepository {
     }
 
     /**
-     * Удаляет группу и её назначения дисциплин в одной транзакции.
-     * Если у группы есть студенты, практические работы или другие связанные данные,
-     * удаление запрещено; целостность и прежние связи сохраняются.
+     * Удаляет группу, её студентов, занятия, работы и учебные результаты.
+     * Перед удалением создаёт резервную копию; общие дисциплины сохраняются.
      * @param id идентификатор группы
-     * @throws SQLException при ошибке БД или наличии связанных данных
+     * @throws SQLException при отсутствии группы или ошибке БД
      */
     public void deleteGroup(long id) throws SQLException {
+        try (Connection check = database.open()) {
+            if (!exists(check, "SELECT EXISTS(SELECT 1 FROM study_groups WHERE id = ?)", id)) {
+                throw new SQLException("Группа не найдена. Обновите список.");
+            }
+        }
+        database.createBackup("group_delete");
         try (Connection connection = database.open()) {
             connection.setAutoCommit(false);
             try {
-                if (exists(connection, "SELECT EXISTS(SELECT 1 FROM students WHERE group_id = ?)", id)) {
-                    throw new SQLException("Нельзя удалить группу: в ней уже есть студенты. " +
-                            "Удаление запрещено для сохранения связанных данных.");
-                }
-                if (exists(connection, """
-                        SELECT EXISTS(SELECT 1 FROM practical_works pw
-                        JOIN group_disciplines gd ON gd.id = pw.group_discipline_id
-                        WHERE gd.group_id = ?)
-                        """, id)) {
-                    throw new SQLException("Нельзя удалить группу: по ней уже созданы практические работы.");
-                }
-                executeDelete(connection, "DELETE FROM group_disciplines WHERE group_id = ?", id);
+                deleteGroupRecords(connection, id);
                 if (executeDelete(connection, "DELETE FROM study_groups WHERE id = ?", id) != 1) {
                     throw new SQLException("Группа не найдена. Обновите список.");
                 }
                 connection.commit();
-                LOGGER.info("Группа удалена");
+                LOGGER.info("Группа удалена вместе с учебными данными");
             } catch (SQLException | RuntimeException failure) {
                 Database.rollback(connection, failure);
                 throw failure;
             }
         }
+    }
+
+    /**
+     * Удаляет зависимые записи группы от дочерних таблиц к родительским.
+     * @param connection соединение с открытой транзакцией
+     * @param id идентификатор группы
+     * @throws SQLException при ошибке SQLite
+     */
+    private void deleteGroupRecords(Connection connection, long id) throws SQLException {
+        StudentRepository.deleteHistory(connection, id, null);
+        executeDelete(connection, "DELETE FROM students WHERE group_id = ?", id);
+        executeDelete(connection, """
+                DELETE FROM attendance_lessons WHERE group_discipline_id IN
+                    (SELECT id FROM group_disciplines WHERE group_id = ?)
+                """, id);
+        executeDelete(connection, """
+                DELETE FROM practical_works WHERE group_discipline_id IN
+                    (SELECT id FROM group_disciplines WHERE group_id = ?)
+                """, id);
+        executeDelete(connection, "DELETE FROM group_disciplines WHERE group_id = ?", id);
     }
 
     /**
