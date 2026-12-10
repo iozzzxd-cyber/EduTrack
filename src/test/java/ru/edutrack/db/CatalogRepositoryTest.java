@@ -88,9 +88,9 @@ class CatalogRepositoryTest {
         assertEquals(1, repository.findDisciplines().size());
     }
 
-    /** Удаление группы со студентами блокируется и не меняет её связи. */
+    /** Удаление группы удаляет её студентов и назначения. */
     @Test
-    void refusesGroupDeletionWithStudents() throws Exception {
+    void deletesGroupWithStudents() throws Exception {
         repository.addGroup("ИБ-101");
         repository.addDiscipline("Java");
         long group = repository.findGroups().getFirst().id();
@@ -103,14 +103,16 @@ class CatalogRepositoryTest {
             stmt.setString(2, "Иванов Иван");
             stmt.executeUpdate();
         }
-        assertThrows(SQLException.class, () -> repository.deleteGroup(group));
-        assertEquals(1, repository.findGroups().size());
-        assertEquals(Set.of(java), repository.findAssignedDisciplineIds(group));
+        repository.deleteGroup(group);
+        assertTrue(repository.findGroups().isEmpty());
+        assertTrue(repository.findAssignedDisciplineIds(group).isEmpty());
+        assertTrue(new StudentRepository(database).findStudents(group, true).isEmpty());
+        assertEquals(1, repository.findDisciplines().size());
     }
 
-    /** Практическая работа блокирует удаление группы и сохраняет связи. */
+    /** Практические работы удаляются вместе с группой. */
     @Test
-    void refusesGroupDeletionWithPracticalWork() throws Exception {
+    void deletesGroupWithPracticalWork() throws Exception {
         repository.addGroup("ИБ-101");
         repository.addDiscipline("Java");
         long group = repository.findGroups().getFirst().id();
@@ -126,8 +128,9 @@ class CatalogRepositoryTest {
             stmt.setLong(2, java);
             stmt.executeUpdate();
         }
-        assertThrows(SQLException.class, () -> repository.deleteGroup(group));
-        assertEquals(Set.of(java), repository.findAssignedDisciplineIds(group));
+        repository.deleteGroup(group);
+        assertTrue(repository.findAssignedDisciplineIds(group).isEmpty());
+        assertTrue(repository.findGroups().isEmpty());
     }
 
     /** Удаление неиспользуемой дисциплины снимает назначения, не удаляя группы. */
