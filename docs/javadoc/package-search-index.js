@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"ru.edutrack"},{"l":"ru.edutrack.controller"},{"l":"ru.edutrack.db"},{"l":"ru.edutrack.importer"},{"l":"ru.edutrack.model"},{"l":"ru.edutrack.service"},{"l":"ru.edutrack.ui"}];updateSearchResults();
