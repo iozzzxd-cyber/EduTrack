@@ -6,7 +6,7 @@
 ![SQLite JDBC 3.54.1.0](https://img.shields.io/badge/SQLite_JDBC-3.54.1.0-276b93)
 ![Gradle 9.6.0](https://img.shields.io/badge/Gradle-9.6.0-02303a)
 
-**[Скачать EduTrack для Windows x64](https://github.com/iozzzxd-cyber/EduTrack/releases/download/v1.0.1/EduTrack-release.zip)** · [Страница релиза v1.0.1](https://github.com/iozzzxd-cyber/EduTrack/releases/tag/v1.0.1)
+**[Скачать EduTrack для Windows x64](https://github.com/iozzzxd-cyber/EduTrack/releases/download/v1.0.1/EduTrack-release.zip)** · [Страница релиза v1.0.1](https://github.com/iozzzxd-cyber/EduTrack/releases/tag/v1.0.1) · [Документация JavaDoc](https://iozzzxd-cyber.github.io/EduTrack/javadoc/)
 
 ## Описание приложения
 
