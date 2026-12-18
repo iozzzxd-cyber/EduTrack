@@ -77,9 +77,10 @@ EduTrack — настольный журнал для преподавателя
 EduTrack/
 ├── build.gradle                 # зависимости и задачи сборки
 ├── settings.gradle
+├── docs/javadoc/                # документация классов и методов
 ├── gradle/wrapper/              # параметры Gradle Wrapper
 ├── gradlew / gradlew.bat
-├── edutrack-home.png        # снимок интерфейса для README
+├── edutrack-home.png            # снимок интерфейса для README
 └── src/
     ├── main/
     │   ├── java/ru/edutrack/
